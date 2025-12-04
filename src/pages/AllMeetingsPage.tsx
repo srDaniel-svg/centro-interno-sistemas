@@ -1,41 +1,53 @@
 import React from 'react';
-import { SectionHeader } from '../components/SectionHeader';
-import { Meeting } from '../types';
-import { useSupabaseData } from '../hooks/useSupabaseData';
-import { Clock, MapPin, CalendarDays } from 'lucide-react';
+import { SectionHeader } from '../components/SectionHeader'; // Importa el componente de encabezado de sección.
+import { Meeting } from '../types'; // Importa la interfaz Meeting.
+import { useSupabaseData } from '../hooks/useSupabaseData'; // Importa el hook personalizado para obtener datos de Supabase.
+import { Clock, MapPin, CalendarDays } from 'lucide-react'; // Importa iconos para hora, ubicación y calendario.
 
+// El componente AllMeetingsPage muestra una lista completa de todas las reuniones.
+// Obtiene los datos de la tabla 'meetings' en Supabase.
 export const AllMeetingsPage: React.FC = () => {
+  // Usa el hook useSupabaseData para obtener todas las reuniones.
   const { data: allMeetings, loading, error } = useSupabaseData<Meeting>('meetings');
 
+  // Muestra un mensaje de carga mientras se obtienen los datos.
   if (loading) return <div className="text-center py-8 text-gray-400">Cargando todas las reuniones...</div>;
+  // Muestra un mensaje de error si falla la carga de datos.
   if (error) return <div className="text-center py-8 text-red-500">Error: {error}</div>;
+  // Muestra un mensaje si no hay reuniones disponibles después de la carga.
   if (!allMeetings || allMeetings.length === 0) return <div className="text-center py-8 text-gray-400">No hay reuniones disponibles.</div>;
 
   return (
+    // Contenedor principal de la página.
     <div className="py-8">
+      {/* Encabezado de la sección con un título y un subtítulo. */}
       <SectionHeader title="Todas las Reuniones" subtitle="Aquí se muestra una lista completa de todas las reuniones." />
+      {/* Contenedor para las tarjetas de reunión con espacio vertical entre ellas. */}
       <div className="space-y-4">
+        {/* Mapea todas las reuniones para renderizar una tarjeta por cada una. */}
         {allMeetings.map((meeting) => (
           <div key={meeting.id} className="bg-gray-850/50 border border-gray-800 rounded-xl p-6 hover:bg-gray-800 transition-colors">
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div className="flex-1">
-                <h3 className="text-xl font-semibold text-white mb-2">{meeting.title}</h3>
-                <p className="text-gray-400 mb-4">{meeting.description}</p>
+                <h3 className="text-xl font-semibold text-white mb-2">{meeting.title}</h3> {/* Título de la reunión. */}
+                <p className="text-gray-400 mb-4">{meeting.description}</p> {/* Descripción de la reunión. */}
+                {/* Información detallada de la reunión (hora y ubicación). */}
                 <div className="flex flex-wrap gap-6 text-sm text-gray-300">
                   <div className="flex items-center gap-2">
-                    <Clock size={18} className="text-gray-400" />
-                    <span>{meeting.time}</span>
+                    <Clock size={18} className="text-gray-400" /> {/* Icono de reloj. */}
+                    <span>{meeting.time}</span> {/* Hora de la reunión. */}
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin size={18} className="text-gray-400" />
-                    <span>{meeting.location}</span>
+                    <MapPin size={18} className="text-gray-400" /> {/* Icono de ubicación. */}
+                    <span>{meeting.location}</span> {/* Ubicación de la reunión. */}
                   </div>
                 </div>
               </div>
               
+              {/* Fecha de la reunión, mostrada como una etiqueta. */}
               <div className="flex items-center gap-2 bg-gray-200 text-gray-900 px-4 py-2 rounded-full self-start font-medium text-sm">
-                <CalendarDays size={18} />
-                <span>{meeting.date}</span>
+                <CalendarDays size={18} /> {/* Icono de calendario. */}
+                <span>{meeting.date}</span> {/* Fecha de la reunión. */}
               </div>
             </div>
           </div>
