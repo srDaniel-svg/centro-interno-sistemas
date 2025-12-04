@@ -47,7 +47,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     // Limpia el listener de autenticación cuando el componente se desmonta.
     return () => {
-      authListener.unsubscribe();
+      // La corrección está aquí: accedemos a .subscription antes de llamar a .unsubscribe()
+      authListener.subscription.unsubscribe();
     };
   }, []); // Se ejecuta solo una vez al montar el componente.
 
