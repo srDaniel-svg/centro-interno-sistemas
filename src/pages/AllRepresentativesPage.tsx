@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Person } from '../types';
 import { SectionHeader } from '../components/SectionHeader';
 import { Phone, Edit, XCircle } from 'lucide-react'; // Importa iconos de teléfono, edición y cierre.
@@ -33,7 +33,7 @@ const RepresentativeCard: React.FC<{ person: Person; onImageUpdate: (id: string,
         <h3 className="font-semibold text-white">{person.name}</h3>
         <p className="text-gray-400 text-sm">{person.role}</p>
         {person.phone && (
-          <a href={`tel:${person.phone}`} className="flex items-center gap-2 text-sm text-[#0ea5e9] hover:underline mt-1">
+          <a href={`tel:${person.phone}`} className="flex items-center gap-2 text-sm text-gray-400 hover:underline mt-1"> {/* Color del enlace de teléfono cambiado a gris */}
             <Phone size={16} />
             <span>{person.phone}</span>
           </a>

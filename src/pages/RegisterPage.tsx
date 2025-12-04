@@ -64,7 +64,7 @@ export const RegisterPage: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)} // Actualiza el estado del email al escribir.
               required // Campo obligatorio.
-              className="w-full px-4 py-2 rounded-md bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]"
+              className="w-full px-4 py-2 rounded-md bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500"
               placeholder="tu@ejemplo.com"
             />
           </div>
@@ -79,7 +79,7 @@ export const RegisterPage: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)} // Actualiza el estado de la contraseña al escribir.
               required // Campo obligatorio.
-              className="w-full px-4 py-2 rounded-md bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]"
+              className="w-full px-4 py-2 rounded-md bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500"
               placeholder="••••••••"
             />
           </div>
@@ -87,7 +87,7 @@ export const RegisterPage: React.FC = () => {
           <button
             type="submit"
             disabled={loading} // Deshabilita el botón si está cargando.
-            className="w-full bg-[#0ea5e9] text-white font-medium px-4 py-2 rounded-md hover:bg-sky-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-gray-600 text-white font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? 'Registrando...' : 'Registrarse'} {/* Cambia el texto del botón según el estado de carga. */}
           </button>
@@ -95,7 +95,7 @@ export const RegisterPage: React.FC = () => {
         {/* Enlace para usuarios que ya tienen una cuenta. */}
         <p className="mt-6 text-center text-sm text-gray-400">
           ¿Ya tienes una cuenta?{' '}
-          <Link to="/login" className="text-[#0ea5e9] hover:underline">
+          <Link to="/login" className="text-gray-400 hover:underline">
             Inicia Sesión
           </Link>
         </p>

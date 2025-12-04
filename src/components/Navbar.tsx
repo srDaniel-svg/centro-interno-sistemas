@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Laptop, Edit } from 'lucide-react'; // Importa iconos de laptop y edición.
+import { Laptop, Edit, XCircle } from 'lucide-react'; // Importa iconos de laptop, edición y cierre.
 import { NavLink as RouterLink } from 'react-router-dom';
 import { NavLink } from '../types';
 import { AuthButton } from './LoginButton';
@@ -32,7 +32,7 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
         <RouterLink to="/" className="flex items-center gap-3 relative">
           {/* Contenedor del logo/icono */}
-          <div className="bg-[#0ea5e9] p-2 rounded-lg">
+          <div className="bg-gray-700 p-2 rounded-lg"> {/* Color de fondo del logo cambiado a gris */}
             {logoUrl === '/vite.svg' ? (
               <Laptop className="text-white" size={24} />
             ) : (

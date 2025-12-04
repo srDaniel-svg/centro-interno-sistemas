@@ -12,8 +12,8 @@ export const Layout: React.FC = () => {
     // bg-[#0B0F19]: Establece un color de fondo oscuro.
     // text-white: Establece el color del texto a blanco por defecto.
     // font-sans: Usa una fuente sans-serif.
-    // selection:bg-[#0ea5e9] selection:text-white: Estilo para el texto seleccionado.
-    <div className="min-h-screen bg-[#0B0F19] text-white font-sans selection:bg-[#0ea5e9] selection:text-white">
+    // selection:bg-gray-500 selection:text-white: Estilo para el texto seleccionado, ahora en gris.
+    <div className="min-h-screen bg-[#0B0F19] text-white font-sans selection:bg-gray-500 selection:text-white">
       {/* La barra de navegación se muestra en la parte superior de todas las páginas. */}
       <Navbar />
       

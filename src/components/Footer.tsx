@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-1 md:col-span-2">
             {/* Logo y título de la marca. */}
             <div className="flex items-center gap-3 mb-4">
-              <div className="bg-[#0ea5e9] p-2 rounded-lg">
+              <div className="bg-gray-700 p-2 rounded-lg"> {/* Color de fondo del logo cambiado a gris */}
                 <Laptop className="text-white" size={20} /> {/* Icono de laptop. */}
               </div>
               <div className="leading-tight">

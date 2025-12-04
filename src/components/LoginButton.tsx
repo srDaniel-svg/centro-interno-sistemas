@@ -32,15 +32,15 @@ export const AuthButton: React.FC = () => {
     // Botón de inicio/cierre de sesión.
     // onClick: Llama a handleAuthAction cuando se hace clic.
     // Clases de Tailwind CSS para el estilo del botón:
-    // bg-[#0ea5e9]: Color de fondo azul.
+    // bg-gray-600: Color de fondo gris.
     // text-white: Color de texto blanco.
     // text-sm font-medium px-4 py-2 rounded-md: Tamaño, peso de fuente, padding y bordes redondeados.
-    // hover:bg-sky-600 transition-colors: Efecto al pasar el ratón por encima.
+    // hover:bg-gray-700 transition-colors: Efecto al pasar el ratón por encima.
     // disabled:opacity-50 disabled:cursor-not-allowed: Estilos para el estado deshabilitado.
     <button
       onClick={handleAuthAction}
       disabled={isDisabled}
-      className="bg-[#0ea5e9] text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-sky-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      className="bg-gray-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {buttonText}
     </button>

@@ -27,12 +27,12 @@ export const AllSchedulesPage: React.FC = () => {
         {/* Mapea todos los horarios para renderizar una tarjeta por cada uno. */}
         {allSchedules.map((item) => (
           <div key={item.id} className="group cursor-pointer bg-gray-850/50 border border-gray-800 hover:border-gray-600 rounded-xl p-4 flex items-center gap-4 transition-all">
-            {/* Icono de libro abierto con fondo azul. */}
-            <div className="bg-[#0ea5e9] p-3 rounded-lg text-white">
+            {/* Icono de libro abierto con fondo gris. */}
+            <div className="bg-gray-700 p-3 rounded-lg text-white">
               <BookOpen size={24} />
             </div>
             <div>
-              <h4 className="font-semibold text-white text-sm group-hover:text-[#0ea5e9] transition-colors">{item.semester}</h4> {/* Semestre del horario. */}
+              <h4 className="font-semibold text-white text-sm group-hover:text-gray-400 transition-colors">{item.semester}</h4> {/* Semestre del horario. */}
               <p className="text-gray-400 text-xs">{item.title}</p> {/* Título del horario. */}
             </div>
           </div>

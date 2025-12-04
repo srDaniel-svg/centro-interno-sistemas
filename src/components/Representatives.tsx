@@ -68,7 +68,15 @@ const PersonCard: React.FC<{ person: Person; onImageUpdate: (id: string, newUrl:
 // El componente Representatives muestra una lista de presidentes de semestre y miembros del centro interno.
 export const Representatives: React.FC = () => {
   const { user } = useAuth(); // Obtiene el usuario logueado para determinar si es editable.
-  const { data: allRepresentatives, loading, error, refetch } = useSupabaseData<Person>('representatives'); // Añade refetch.
+  const { data: allRepresentatives, loading, error } = useSupabaseData<Person>('representatives'); // Añade refetch.
+  const [representativesState, setRepresentativesState] = useState<Person[] | null>(null);
+
+  // Sincroniza los datos de Supabase con el estado local.
+  React.useEffect(() => {
+    if (allRepresentatives) {
+      setRepresentativesState(allRepresentatives);
+    }
+  }, [allRepresentatives]);
 
   // Función para actualizar la URL de la imagen de un representante en la base de datos.
   const handleImageUpdate = async (id: string, newUrl: string | null) => {
@@ -82,18 +90,18 @@ export const Representatives: React.FC = () => {
       toast.error('Error al actualizar la imagen del representante.');
     } else {
       toast.success('Imagen del representante actualizada con éxito!');
-      // Opcional: refetch los datos para que la UI se actualice.
-      // refetch(); // Si useSupabaseData tuviera una función refetch.
-      // Por ahora, la actualización se maneja a través del estado local del componente padre.
+      setRepresentativesState(prevState => 
+        prevState ? prevState.map(p => (p.id === id ? { ...p, image: newUrl || '' } : p)) : null
+      );
     }
   };
 
   if (loading) return <div className="text-center py-8 text-gray-400">Cargando representantes...</div>;
   if (error) return <div className="text-center py-8 text-red-500">Error: {error}</div>;
-  if (!allRepresentatives || allRepresentatives.length === 0) return <div className="text-center py-8 text-gray-400">No hay representantes disponibles.</div>;
+  if (!representativesState || representativesState.length === 0) return <div className="text-center py-8 text-gray-400">No hay representantes disponibles.</div>;
 
-  const presidents = allRepresentatives.filter(p => p.role.includes('Presidente')).slice(0, 4);
-  const members = allRepresentatives.filter(p => !p.role.includes('Presidente')).slice(0, 4);
+  const presidents = representativesState.filter(p => p.role.includes('Presidente')).slice(0, 4);
+  const members = representativesState.filter(p => !p.role.includes('Presidente')).slice(0, 4);
 
   return (
     <section id="presidentes" className="py-8">
