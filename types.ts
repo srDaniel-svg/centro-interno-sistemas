@@ -1,6 +1,7 @@
 export interface NavLink {
   label: string;
   href: string;
+  path?: string; // Añadimos una ruta para react-router-dom
 }
 
 export interface WhatsAppGroup {
