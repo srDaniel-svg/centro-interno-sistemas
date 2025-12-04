@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom'; // Importar Link
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
 
@@ -76,9 +76,9 @@ export const LoginPage: React.FC = () => {
         </form>
         <p className="mt-6 text-center text-sm text-gray-400">
           ¿No tienes una cuenta?{' '}
-          <a href="#" className="text-[#0ea5e9] hover:underline">
+          <Link to="/register" className="text-[#0ea5e9] hover:underline">
             Regístrate
-          </a> {/* Funcionalidad de registro pendiente */}
+          </Link>
         </p>
       </div>
     </div>

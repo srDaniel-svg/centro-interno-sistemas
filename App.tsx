@@ -7,7 +7,8 @@ import { AllMeetingsPage } from './src/pages/AllMeetingsPage';
 import { AllSchedulesPage } from './src/pages/AllSchedulesPage';
 import { AllRepresentativesPage } from './src/pages/AllRepresentativesPage';
 import { AllScientificSocietyPage } from './src/pages/AllScientificSocietyPage';
-import { LoginPage } from './src/pages/LoginPage'; // Importar LoginPage
+import { LoginPage } from './src/pages/LoginPage';
+import { RegisterPage } from './src/pages/RegisterPage'; // Importar RegisterPage
 
 function App() {
   return (
@@ -20,7 +21,8 @@ function App() {
           <Route path="horarios" element={<AllSchedulesPage />} />
           <Route path="presidentes" element={<AllRepresentativesPage />} />
           <Route path="sociedad" element={<AllScientificSocietyPage />} />
-          <Route path="login" element={<LoginPage />} /> {/* Nueva ruta para el login */}
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} /> {/* Nueva ruta para el registro */}
         </Route>
       </Routes>
     </BrowserRouter>
