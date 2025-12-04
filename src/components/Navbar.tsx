@@ -28,7 +28,7 @@ export const Navbar: React.FC = () => {
   const logoUrl = settings?.main_logo_url || '/vite.svg'; 
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#0B0F19]/80 backdrop-blur-md border-b border-gray-800 py-4">
+    <nav className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800 py-4">
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
         <RouterLink to="/" className="flex items-center gap-3 relative">
           {/* Contenedor del logo/icono */}

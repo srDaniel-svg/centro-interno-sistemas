@@ -7,10 +7,10 @@ import { NavLink as RouterLink } from 'react-router-dom'; // Importa RouterLink 
 export const Footer: React.FC = () => {
   return (
     // Contenedor principal del pie de página.
-    // bg-[#0B0F19]: Color de fondo oscuro.
+    // bg-black: Color de fondo negro puro.
     // border-t border-gray-800: Borde superior.
     // pt-16 pb-8: Padding vertical.
-    <footer className="bg-[#0B0F19] border-t border-gray-800 pt-16 pb-8">
+    <footer className="bg-black border-t border-gray-800 pt-16 pb-8">
       {/* Contenedor interno para alinear el contenido del pie de página. */}
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Grid para organizar las columnas del pie de página. */}
