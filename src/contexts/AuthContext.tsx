@@ -12,7 +12,7 @@ interface AuthContextType {
 }
 
 // Crea el contexto de autenticación con valores iniciales.
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Define las propiedades para el componente AuthProvider.
 interface AuthProviderProps {
