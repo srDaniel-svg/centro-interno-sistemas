@@ -31,6 +31,7 @@ export interface Schedule {
   id: string; // Identificador único del horario.
   semester: string; // Semestre al que corresponde el horario.
   title: string; // Título del horario (ej. "Cuarto Semester Schedule").
+  pdf_url?: string; // URL opcional del archivo PDF del horario.
 }
 
 // Define la estructura base para una persona (representante o miembro).

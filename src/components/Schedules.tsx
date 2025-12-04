@@ -11,6 +11,16 @@ export const Schedules: React.FC = () => {
   // 'schedules' es el nombre de la tabla en Supabase.
   const { data: schedules, loading, error } = useSupabaseData<Schedule>('schedules');
 
+  // Función para manejar el clic en una tarjeta de horario.
+  const handleScheduleClick = (schedule: Schedule) => {
+    if (schedule.pdf_url) {
+      window.open(schedule.pdf_url, '_blank'); // Abre el PDF en una nueva pestaña.
+    } else {
+      console.log(`No hay PDF disponible para el horario: ${schedule.title}`);
+      // Opcional: mostrar un toast o mensaje al usuario.
+    }
+  };
+
   // Muestra un mensaje de carga mientras se obtienen los datos.
   if (loading) return <div className="text-center py-8 text-gray-400">Cargando horarios...</div>;
   // Muestra un mensaje de error si falla la carga de datos.
@@ -30,7 +40,11 @@ export const Schedules: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Mapea los horarios a mostrar para renderizar una tarjeta por cada uno. */}
         {displayedSchedules.map((item) => (
-          <div key={item.id} className="group cursor-pointer bg-gray-850/50 border border-gray-800 hover:border-gray-600 rounded-xl p-4 flex items-center gap-4 transition-all">
+          <div 
+            key={item.id} 
+            className="group cursor-pointer bg-gray-850/50 border border-gray-800 hover:border-gray-600 rounded-xl p-4 flex items-center gap-4 transition-all"
+            onClick={() => handleScheduleClick(item)} // Añade el manejador de clic aquí
+          >
             {/* Icono de libro abierto con fondo gris. */}
             <div className="bg-gray-700 p-3 rounded-lg text-white">
               <BookOpen size={24} />
