@@ -1,12 +1,13 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './src/components/Layout'; // Ruta corregida
-import { HomePage } from './src/pages/HomePage'; // Ruta corregida
-import { AllWhatsAppGroupsPage } from './src/pages/AllWhatsAppGroupsPage'; // Ruta corregida
-import { AllMeetingsPage } from './src/pages/AllMeetingsPage'; // Ruta corregida
-import { AllSchedulesPage } from './src/pages/AllSchedulesPage'; // Ruta corregida
-import { AllRepresentativesPage } from './src/pages/AllRepresentativesPage'; // Ruta corregida
-import { AllScientificSocietyPage } from './src/pages/AllScientificSocietyPage'; // Ruta corregida
+import { Layout } from './src/components/Layout';
+import { HomePage } from './src/pages/HomePage';
+import { AllWhatsAppGroupsPage } from './src/pages/AllWhatsAppGroupsPage';
+import { AllMeetingsPage } from './src/pages/AllMeetingsPage';
+import { AllSchedulesPage } from './src/pages/AllSchedulesPage';
+import { AllRepresentativesPage } from './src/pages/AllRepresentativesPage';
+import { AllScientificSocietyPage } from './src/pages/AllScientificSocietyPage';
+import { LoginPage } from './src/pages/LoginPage'; // Importar LoginPage
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="horarios" element={<AllSchedulesPage />} />
           <Route path="presidentes" element={<AllRepresentativesPage />} />
           <Route path="sociedad" element={<AllScientificSocietyPage />} />
+          <Route path="login" element={<LoginPage />} /> {/* Nueva ruta para el login */}
         </Route>
       </Routes>
     </BrowserRouter>

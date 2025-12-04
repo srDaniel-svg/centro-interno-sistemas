@@ -1,11 +1,13 @@
+"use client";
+
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const LoginButton: React.FC = () => {
+  const navigate = useNavigate();
+
   const handleLogin = () => {
-    console.log('Botón de iniciar sesión clickeado!');
-    // Aquí podrías implementar la lógica de inicio de sesión,
-    // como abrir un modal o navegar a una página de login.
-    alert('Funcionalidad de inicio de sesión pendiente.');
+    navigate('/login');
   };
 
   return (
