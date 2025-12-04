@@ -1,12 +1,12 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './components/Layout';
-import { HomePage } from './pages/HomePage';
-import { AllWhatsAppGroupsPage } from './pages/AllWhatsAppGroupsPage';
-import { AllMeetingsPage } from './pages/AllMeetingsPage';
-import { AllSchedulesPage } from './pages/AllSchedulesPage';
-import { AllRepresentativesPage } from './pages/AllRepresentativesPage';
-import { AllScientificSocietyPage } from './pages/AllScientificSocietyPage';
+import { Layout } from './src/components/Layout'; // Ruta corregida
+import { HomePage } from './src/pages/HomePage'; // Ruta corregida
+import { AllWhatsAppGroupsPage } from './src/pages/AllWhatsAppGroupsPage'; // Ruta corregida
+import { AllMeetingsPage } from './src/pages/AllMeetingsPage'; // Ruta corregida
+import { AllSchedulesPage } from './src/pages/AllSchedulesPage'; // Ruta corregida
+import { AllRepresentativesPage } from './src/pages/AllRepresentativesPage'; // Ruta corregida
+import { AllScientificSocietyPage } from './src/pages/AllScientificSocietyPage'; // Ruta corregida
 
 function App() {
   return (
