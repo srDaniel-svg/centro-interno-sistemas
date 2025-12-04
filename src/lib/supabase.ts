@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'; // Importa la función para crear un cliente Supabase.
+import { v4 as uuidv4 } from 'uuid'; // Importa uuidv4 para generar nombres de archivo únicos.
 
 // Obtiene la URL de Supabase desde las variables de entorno.
 // VITE_SUPABASE_URL es una variable de entorno que Vite expone.
