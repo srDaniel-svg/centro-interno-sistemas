@@ -1,47 +1,25 @@
--- Tabla para Grupos de WhatsApp
-CREATE TABLE whatsapp_groups (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  semester TEXT NOT NULL,
-  description TEXT,
-  link TEXT NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+-- Crear la tabla para la configuración de la aplicación
+CREATE TABLE IF NOT EXISTS public.app_settings (
+    setting_name text NOT NULL PRIMARY KEY,
+    setting_value text
 );
 
--- Tabla para Reuniones
-CREATE TABLE meetings (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  title TEXT NOT NULL,
-  description TEXT,
-  date TEXT NOT NULL, -- Podría ser DATE o TIMESTAMP, pero TEXT coincide con el tipo actual
-  time TEXT NOT NULL,
-  location TEXT,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
-);
+-- Insertar una configuración inicial para el logo si no existe
+INSERT INTO public.app_settings (setting_name, setting_value)
+VALUES ('main_logo_url', NULL)
+ON CONFLICT (setting_name) DO NOTHING;
 
--- Tabla para Horarios
-CREATE TABLE schedules (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  semester TEXT NOT NULL,
-  title TEXT NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
-);
+-- Habilitar Row Level Security (RLS) en la tabla app_settings
+ALTER TABLE public.app_settings ENABLE ROW LEVEL SECURITY;
 
--- Tabla para Representantes y Miembros (incluye presidentes de semestre y miembros del centro interno)
-CREATE TABLE representatives (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name TEXT NOT NULL,
-  role TEXT NOT NULL,
-  image TEXT,
-  phone TEXT,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
-);
+-- Crear una política para permitir que todos los usuarios lean la configuración
+CREATE POLICY "Allow public read access to app_settings"
+ON public.app_settings FOR SELECT
+USING (true);
 
--- Tabla para Investigadores de la Sociedad Científica
-CREATE TABLE scientific_society_researchers (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name TEXT NOT NULL,
-  role TEXT NOT NULL,
-  topic TEXT NOT NULL,
-  image TEXT,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
-);
+-- Crear una política para permitir que los usuarios autenticados actualicen la configuración
+CREATE POLICY "Allow authenticated users to update app_settings"
+ON public.app_settings FOR UPDATE
+TO authenticated
+USING (true)
+WITH CHECK (true);
