@@ -1,20 +1,7 @@
 import React from 'react';
 import { SectionHeader } from './SectionHeader';
 import { Person } from '../types';
-
-const presidents: Person[] = [
-  { id: '1', name: 'Maya Liu', role: 'Cuarto Semestre', image: 'https://picsum.photos/100/100?random=1', phone: '+59170000001' },
-  { id: '2', name: 'Ethan Johnson', role: 'Décimo Semestre', image: 'https://picsum.photos/100/100?random=2', phone: '+59170000002' },
-  { id: '3', name: 'Bianca Torres', role: 'Noveno Semestre', image: 'https://picsum.photos/100/100?random=3', phone: '+59170000003' },
-  { id: '4', name: 'Rafael Conte', role: 'Octavo Semestre', image: 'https://picsum.photos/100/100?random=4', phone: '+59170000004' },
-];
-
-const members: Person[] = [
-  { id: '5', name: 'Gwen Mcallister', role: 'Activity Lead', image: 'https://picsum.photos/100/100?random=5', phone: '+59170000005' },
-  { id: '6', name: 'Eva Cooper', role: 'Communication Leader', image: 'https://picsum.photos/100/100?random=6', phone: '+59170000006' },
-  { id: '7', name: 'Lucas Rivera', role: 'Coordinator', image: 'https://picsum.photos/100/100?random=7', phone: '+59170000007' },
-  { id: '8', name: 'Isabella Garcia', role: 'Event Planner', image: 'https://picsum.photos/100/100?random=8', phone: '+59170000008' },
-];
+import { useSupabaseData } from '../hooks/useSupabaseData';
 
 const PersonCard: React.FC<{ person: Person }> = ({ person }) => (
   <div className="bg-gray-850/50 border border-gray-800 rounded-lg p-4 flex items-center gap-4">
@@ -27,6 +14,16 @@ const PersonCard: React.FC<{ person: Person }> = ({ person }) => (
 );
 
 export const Representatives: React.FC = () => {
+  const { data: allRepresentatives, loading, error } = useSupabaseData<Person>('representatives');
+
+  if (loading) return <div className="text-center py-8 text-gray-400">Cargando representantes...</div>;
+  if (error) return <div className="text-center py-8 text-red-500">Error: {error}</div>;
+  if (!allRepresentatives || allRepresentatives.length === 0) return <div className="text-center py-8 text-gray-400">No hay representantes disponibles.</div>;
+
+  // Filtrar para mostrar solo algunos en la HomePage
+  const presidents = allRepresentatives.filter(p => p.role.includes('Presidente')).slice(0, 4);
+  const members = allRepresentatives.filter(p => !p.role.includes('Presidente')).slice(0, 4);
+
   return (
     <section id="presidentes" className="py-8">
       <div className="mb-8">

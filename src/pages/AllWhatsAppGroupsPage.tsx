@@ -1,26 +1,22 @@
 import React from 'react';
 import { WhatsAppGroup } from '../types';
 import { SectionHeader } from '../components/SectionHeader';
-
-const allWhatsAppGroups: WhatsAppGroup[] = [
-  { id: '1', semester: 'Primer Semestre', description: 'Grupo oficial de WhatsApp para el Primer Semestre', link: 'https://chat.whatsapp.com/primersemestre' },
-  { id: '2', semester: 'Segundo Semestre', description: 'Grupo oficial de WhatsApp para el Segundo Semestre', link: 'https://chat.whatsapp.com/segundosemestre' },
-  { id: '3', semester: 'Tercer Semestre', description: 'Grupo oficial de WhatsApp para el Tercer Semestre', link: 'https://chat.whatsapp.com/tercersemestre' },
-  { id: '4', semester: 'Cuarto Semestre', description: 'Grupo oficial de WhatsApp para el Cuarto Semestre', link: 'https://chat.whatsapp.com/cuartosemestre' },
-  { id: '5', semester: 'Quinto Semestre', description: 'Grupo oficial de WhatsApp para el Quinto Semestre', link: 'https://chat.whatsapp.com/quintosemestre' },
-  { id: '6', semester: 'Sexto Semestre', description: 'Grupo oficial de WhatsApp para el Sexto Semestre', link: 'https://chat.whatsapp.com/sextosemestre' },
-  { id: '7', semester: 'Séptimo Semestre', description: 'Grupo oficial de WhatsApp para el Séptimo Semestre', link: 'https://chat.whatsapp.com/septimosemestre' },
-  { id: '8', semester: 'Octavo Semestre', description: 'Grupo oficial de WhatsApp para el Octavo Semestre', link: 'https://chat.whatsapp.com/octavosemestre' },
-  { id: '9', semester: 'Noveno Semestre', description: 'Grupo oficial de WhatsApp para el Noveno Semestre', link: 'https://chat.whatsapp.com/novenosemestre' },
-  { id: '10', semester: 'Décimo Semestre', description: 'Grupo oficial de WhatsApp para el Décimo Semestre', link: 'https://chat.whatsapp.com/decimosemestre' },
-  { id: '11', semester: 'Primer Semestre', description: 'Ayuda y consultas para el Primer Semestre', link: 'https://chat.whatsapp.com/primersemestre_ayuda' },
-  { id: '12', semester: 'Décimo Semestre', description: 'Proyectos de grado para el Décimo Semestre', link: 'https://chat.whatsapp.com/decimosemestre_proyectos' },
-];
+import { useSupabaseData } from '../hooks/useSupabaseData';
 
 export const AllWhatsAppGroupsPage: React.FC = () => {
+  const { data: allWhatsAppGroups, loading, error } = useSupabaseData<WhatsAppGroup>('whatsapp_groups');
+
   const handleJoinGroup = (group: WhatsAppGroup) => {
-    window.open(group.link, '_blank');
+    if (group.link) {
+      window.open(group.link, '_blank');
+    } else {
+      console.warn('No link available for this WhatsApp group.');
+    }
   };
+
+  if (loading) return <div className="text-center py-8 text-gray-400">Cargando todos los grupos de WhatsApp...</div>;
+  if (error) return <div className="text-center py-8 text-red-500">Error: {error}</div>;
+  if (!allWhatsAppGroups || allWhatsAppGroups.length === 0) return <div className="text-center py-8 text-gray-400">No hay grupos de WhatsApp disponibles.</div>;
 
   return (
     <div className="py-8">

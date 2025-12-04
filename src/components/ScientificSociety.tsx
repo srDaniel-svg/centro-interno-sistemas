@@ -1,14 +1,18 @@
 import React from 'react';
 import { SectionHeader } from './SectionHeader';
 import { Researcher } from '../types';
-
-const researchers: Researcher[] = [
-  { id: '1', name: 'Lara Granger', role: 'Biology Enthusiast', topic: 'Biomedical Innovations', image: 'https://picsum.photos/200/200?random=9' },
-  { id: '2', name: 'Jakub Kowalski', role: 'Data Scientist', topic: 'Artificial Intelligence', image: 'https://picsum.photos/200/200?random=10' },
-  { id: '3', name: 'Fatima Nur', role: 'Digital Archivist', topic: 'Nanotechnology', image: 'https://picsum.photos/200/200?random=11' },
-];
+import { useSupabaseData } from '../hooks/useSupabaseData';
 
 export const ScientificSociety: React.FC = () => {
+  const { data: researchers, loading, error } = useSupabaseData<Researcher>('scientific_society_researchers');
+
+  if (loading) return <div className="text-center py-8 text-gray-400">Cargando miembros de la sociedad científica...</div>;
+  if (error) return <div className="text-center py-8 text-red-500">Error: {error}</div>;
+  if (!researchers || researchers.length === 0) return <div className="text-center py-8 text-gray-400">No hay miembros de la sociedad científica disponibles.</div>;
+
+  // Mostrar solo los primeros 3 investigadores en la HomePage
+  const displayedResearchers = researchers.slice(0, 3);
+
   return (
     <section id="sociedad" className="py-8">
       <SectionHeader 
@@ -18,7 +22,7 @@ export const ScientificSociety: React.FC = () => {
         actionPath="/sociedad"
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {researchers.map((person) => (
+        {displayedResearchers.map((person) => (
           <div key={person.id} className="bg-gray-850/30 border border-gray-800 rounded-xl p-6 flex flex-col items-center text-center hover:bg-gray-800 transition-colors">
             <div className="mb-4 p-1 rounded-full border-2 border-gray-700">
                <img src={person.image} alt={person.name} className="w-16 h-16 rounded-full object-cover" />
