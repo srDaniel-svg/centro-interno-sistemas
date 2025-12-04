@@ -3,17 +3,16 @@ import { SectionHeader } from './SectionHeader';
 import { WhatsAppGroup } from '../types';
 
 const groups: WhatsAppGroup[] = [
-  { id: '1', semester: 'Cuarto Semestre', description: 'WhatsApp group for Cuarto Semestre students' },
-  { id: '2', semester: 'Cuarto Semestre', description: 'Discussion forum for Cuarto Semestre' },
-  { id: '3', semester: 'Décimo Semestre', description: 'WhatsApp group for Décimo Semestre students' },
-  { id: '4', semester: 'Décimo Semestre', description: 'Discussion forum for Décimo Semestre' },
+  { id: '1', semester: 'Cuarto Semestre', description: 'WhatsApp group for Cuarto Semestre students', link: 'https://chat.whatsapp.com/example1' },
+  { id: '2', semester: 'Cuarto Semestre', description: 'Discussion forum for Cuarto Semestre', link: 'https://chat.whatsapp.com/example2' },
+  { id: '3', semester: 'Décimo Semestre', description: 'WhatsApp group for Décimo Semestre students', link: 'https://chat.whatsapp.com/example3' },
+  { id: '4', semester: 'Décimo Semestre', description: 'Discussion forum for Décimo Semestre', link: 'https://chat.whatsapp.com/example4' },
 ];
 
 export const WhatsAppGroups: React.FC = () => {
   const handleJoinGroup = (group: WhatsAppGroup) => {
     console.log(`Intentando unirse al grupo: ${group.semester} - ${group.description}`);
-    alert(`Te has unido al grupo de ${group.semester} (simulado).`);
-    // Aquí podrías redirigir a un enlace de WhatsApp real si tuvieras uno en el objeto group
+    window.open(group.link, '_blank'); // Abrir el enlace de WhatsApp en una nueva pestaña
   };
 
   return (

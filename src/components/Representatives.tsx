@@ -3,17 +3,17 @@ import { SectionHeader } from './SectionHeader';
 import { Person } from '../types';
 
 const presidents: Person[] = [
-  { id: '1', name: 'Maya Liu', role: 'Cuarto Semestre', image: 'https://picsum.photos/100/100?random=1' },
-  { id: '2', name: 'Ethan Johnson', role: 'Décimo Semestre', image: 'https://picsum.photos/100/100?random=2' },
-  { id: '3', name: 'Bianca Torres', role: 'Noveno Semestre', image: 'https://picsum.photos/100/100?random=3' },
-  { id: '4', name: 'Rafael Conte', role: 'Octavo Semestre', image: 'https://picsum.photos/100/100?random=4' },
+  { id: '1', name: 'Maya Liu', role: 'Cuarto Semestre', image: 'https://picsum.photos/100/100?random=1', phone: '+59170000001' },
+  { id: '2', name: 'Ethan Johnson', role: 'Décimo Semestre', image: 'https://picsum.photos/100/100?random=2', phone: '+59170000002' },
+  { id: '3', name: 'Bianca Torres', role: 'Noveno Semestre', image: 'https://picsum.photos/100/100?random=3', phone: '+59170000003' },
+  { id: '4', name: 'Rafael Conte', role: 'Octavo Semestre', image: 'https://picsum.photos/100/100?random=4', phone: '+59170000004' },
 ];
 
 const members: Person[] = [
-  { id: '5', name: 'Gwen Mcallister', role: 'Activity Lead', image: 'https://picsum.photos/100/100?random=5' },
-  { id: '6', name: 'Eva Cooper', role: 'Communication Leader', image: 'https://picsum.photos/100/100?random=6' },
-  { id: '7', name: 'Lucas Rivera', role: 'Coordinator', image: 'https://picsum.photos/100/100?random=7' },
-  { id: '8', name: 'Isabella Garcia', role: 'Event Planner', image: 'https://picsum.photos/100/100?random=8' },
+  { id: '5', name: 'Gwen Mcallister', role: 'Activity Lead', image: 'https://picsum.photos/100/100?random=5', phone: '+59170000005' },
+  { id: '6', name: 'Eva Cooper', role: 'Communication Leader', image: 'https://picsum.photos/100/100?random=6', phone: '+59170000006' },
+  { id: '7', name: 'Lucas Rivera', role: 'Coordinator', image: 'https://picsum.photos/100/100?random=7', phone: '+59170000007' },
+  { id: '8', name: 'Isabella Garcia', role: 'Event Planner', image: 'https://picsum.photos/100/100?random=8', phone: '+59170000008' },
 ];
 
 const PersonCard: React.FC<{ person: Person }> = ({ person }) => (

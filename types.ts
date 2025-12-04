@@ -8,6 +8,7 @@ export interface WhatsAppGroup {
   id: string;
   semester: string;
   description: string;
+  link: string; // Añadimos un enlace para el grupo de WhatsApp
 }
 
 export interface Meeting {
@@ -30,6 +31,7 @@ export interface Person {
   name: string;
   role: string;
   image: string;
+  phone?: string; // Añadimos un número de teléfono opcional para los representantes
 }
 
 export interface Researcher extends Person {

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Laptop, Facebook, Instagram, Twitter } from 'lucide-react';
+import { NavLink as RouterLink } from 'react-router-dom'; // Import RouterLink
 
 export const Footer: React.FC = () => {
   return (
@@ -27,10 +28,10 @@ export const Footer: React.FC = () => {
           <div>
             <h3 className="font-semibold text-white mb-4">Enlaces Rápidos</h3>
             <ul className="space-y-3 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">Inicio</a></li>
-              <li><a href="#whatsapp" className="hover:text-white transition-colors">Grupos WhatsApp</a></li>
-              <li><a href="#reuniones" className="hover:text-white transition-colors">Reuniones</a></li>
-              <li><a href="#horarios" className="hover:text-white transition-colors">Horarios</a></li>
+              <li><RouterLink to="/" className="hover:text-white transition-colors">Inicio</RouterLink></li>
+              <li><RouterLink to="/whatsapp" className="hover:text-white transition-colors">Grupos WhatsApp</RouterLink></li>
+              <li><RouterLink to="/reuniones" className="hover:text-white transition-colors">Reuniones</RouterLink></li>
+              <li><RouterLink to="/horarios" className="hover:text-white transition-colors">Horarios</RouterLink></li>
             </ul>
           </div>
 
@@ -38,9 +39,9 @@ export const Footer: React.FC = () => {
           <div>
             <h3 className="font-semibold text-white mb-4">Recursos</h3>
             <ul className="space-y-3 text-sm text-gray-400">
-              <li><a href="#presidentes" className="hover:text-white transition-colors">Presidentes</a></li>
-              <li><a href="#sociedad" className="hover:text-white transition-colors">Sociedad Científica</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">UAGRM</a></li>
+              <li><RouterLink to="/presidentes" className="hover:text-white transition-colors">Presidentes</RouterLink></li>
+              <li><RouterLink to="/sociedad" className="hover:text-white transition-colors">Sociedad Científica</RouterLink></li>
+              <li><a href="https://www.uagrm.edu.bo/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">UAGRM</a></li>
             </ul>
           </div>
         </div>

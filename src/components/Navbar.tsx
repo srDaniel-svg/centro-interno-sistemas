@@ -5,12 +5,12 @@ import { NavLink } from '../types';
 import { LoginButton } from './LoginButton'; // Importar el nuevo botón de inicio de sesión
 
 const links: NavLink[] = [
-  { label: 'Inicio', href: '#', path: '/' },
-  { label: 'Grupos WhatsApp', href: '#whatsapp', path: '/whatsapp' },
-  { label: 'Reuniones', href: '#reuniones', path: '/reuniones' },
-  { label: 'Horarios', href: '#horarios', path: '/horarios' },
-  { label: 'Presidentes', href: '#presidentes', path: '/presidentes' },
-  { label: 'Sociedad Científica', href: '#sociedad', path: '/sociedad' },
+  { label: 'Inicio', href: '/', path: '/' },
+  { label: 'Grupos WhatsApp', href: '/whatsapp', path: '/whatsapp' },
+  { label: 'Reuniones', href: '/reuniones', path: '/reuniones' },
+  { label: 'Horarios', href: '/horarios', path: '/horarios' },
+  { label: 'Presidentes', href: '/presidentes', path: '/presidentes' },
+  { label: 'Sociedad Científica', href: '/sociedad', path: '/sociedad' },
 ];
 
 export const Navbar: React.FC = () => {
