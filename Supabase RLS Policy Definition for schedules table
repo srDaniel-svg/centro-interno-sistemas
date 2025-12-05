@@ -1,0 +1,11 @@
+create policy "Allow authenticated users to update schedules"
+  on "public"."schedules"
+  as PERMISSIVE
+  for UPDATE
+  to authenticated
+  using (
+    true
+  )
+  with check (
+    true
+  );
